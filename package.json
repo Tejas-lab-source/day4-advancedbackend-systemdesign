@@ -1,0 +1,37 @@
+{
+  "name": "day4-webrtc-screen-sharing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Day 04/21: WebRTC screen sharing. The server only introduces the browsers, the video goes direct.",
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "concurrently --names signaling,web --prefix-colors yellow,cyan \"npm run signaling\" \"npm run web\"",
+    "start:lan": "concurrently --names signaling,web --prefix-colors yellow,cyan \"npm run signaling\" \"npm run web -- --host\"",
+    "signaling": "node --env-file-if-exists=.env server/src/index.ts",
+    "web": "vite web",
+    "build": "vite build web",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vite build web && playwright test"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.4.0",
+    "concurrently": "10.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
