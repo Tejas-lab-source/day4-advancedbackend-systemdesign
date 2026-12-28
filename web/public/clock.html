@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- A moving page to share in the demo: if the clock moves on the viewer side, the video is live. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clock to share</title>
+    <style>
+      body { margin: 0; height: 100vh; display: grid; place-content: center; text-align: center;
+             background: #10243e; color: #fff; font-family: system-ui, sans-serif; }
+      #time { font-size: 13vw; font-weight: 700; font-variant-numeric: tabular-nums; }
+      p { font-size: 2.4vw; margin: 0; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <div id="time"></div>
+    <p>This laptop's clock. Share this tab.</p>
+    <script>
+      const time = document.getElementById('time');
+      setInterval(() => {
+        const now = new Date();
+        time.textContent = now.toTimeString().slice(0, 8) + '.' + Math.floor(now.getMilliseconds() / 100);
+      }, 50);
+    </script>
+  </body>
+</html>
